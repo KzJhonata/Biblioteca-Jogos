@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca do Jhonata</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="sidebar-topo">
+            <h2>Jhonata</h2>
+            <p>Minha Biblioteca</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="/jhonata-library/" class="ativo">Biblioteca</a>
+            <a href="/admin/">Admin</a>
+        </nav>
+
+        <div class="sidebar-categorias">
+            <h3>Categorias</h3>
+            <ul>
+                <li>Todos os jogos</li>
+                <li>Ação</li>
+                <li>Aventura</li>
+                <li>RPG</li>
+                <li>Corrida</li>
+                <li>Terror</li>
+                <li>Online</li>
+                <li>Favoritos</li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="conteudo">
+        <header class="topbar">
+            <div>
+                <h1>Biblioteca do Jhonata</h1>
+                <p>Visual inspirado na biblioteca da Steam</p>
+            </div>
+            <div class="topbar-botoes">
+                <a href="/jhonata-library/">Biblioteca</a>
+                <a href="/admin/">Admin</a>
+            </div>
+        </header>
+
+        <section class="secao">
+            <div class="secao-header">
+                <h2>Jogos cadastrados</h2>
+                <span>{{ jogos|length }} jogo{{ jogos|length|pluralize:"s" }}</span>
+            </div>
+
+            <div class="grade-jogos">
+                {% for jogo in jogos %}
+                    <article class="card-jogo">
+                        <div class="card-imagem">
+                            <img src="{% static 'img/' %}{{ jogo.nome_imagem }}" alt="{{ jogo.titulo }}">
+
+                            <div class="card-overlay">
+                                <button class="botao-jogar">Jogar</button>
+                            </div>
+
+                            {% if jogo.destaque %}
+                                <span class="selo-destaque">Destaque</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="card-info">
+                            <div class="linha-titulo">
+                                <h3>{{ jogo.titulo }}</h3>
+                                <span class="plataforma">{{ jogo.plataforma }}</span>
+                            </div>
+
+                            <p class="genero">{{ jogo.genero }}</p>
+                            <p class="descricao">{{ jogo.descricao|truncatechars:80 }}</p>
+
+                            <div class="rodape-card">
+                                <span class="preco">R$ {{ jogo.preco }}</span>
+                            </div>
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="vazio">
+                        <h3>Nenhum jogo cadastrado</h3>
+                        <p>Entre no admin e adicione seus jogos.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

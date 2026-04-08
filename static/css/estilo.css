@@ -1,0 +1,347 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #1b2838;
+    color: #fff;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: linear-gradient(180deg, #171a21 0%, #10131a 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 24px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-topo h2 {
+    font-size: 28px;
+    color: #66c0f4;
+    margin-bottom: 6px;
+}
+
+.sidebar-topo p {
+    color: #9fb4c7;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.sidebar-menu a {
+    text-decoration: none;
+    color: #c7d5e0;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.ativo {
+    background: linear-gradient(90deg, #66c0f4, #417a9b);
+    color: #0b141d;
+    font-weight: bold;
+}
+
+.sidebar-categorias h3 {
+    font-size: 16px;
+    color: #66c0f4;
+    margin-bottom: 14px;
+}
+
+.sidebar-categorias ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-categorias li {
+    color: #a8b8c8;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.sidebar-categorias li:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+/* CONTEÚDO */
+.conteudo {
+    background: linear-gradient(180deg, #1b2838 0%, #0f1923 100%);
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px 34px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(10, 17, 26, 0.65);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.topbar h1 {
+    font-size: 42px;
+    margin-bottom: 6px;
+}
+
+.topbar p {
+    color: #a9bbca;
+    font-size: 15px;
+}
+
+.topbar-botoes {
+    display: flex;
+    gap: 12px;
+}
+
+.topbar-botoes a {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 12px 18px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.topbar-botoes a:hover {
+    background: #66c0f4;
+    color: #0b141d;
+}
+
+/* SEÇÃO */
+.secao {
+    padding: 28px 34px 40px;
+}
+
+.secao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.secao-header h2 {
+    font-size: 30px;
+}
+
+.secao-header span {
+    color: #9bb0c4;
+    font-size: 14px;
+}
+
+/* GRID */
+.grade-jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+/* CARD */
+.card-jogo {
+    background: #16202d;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-jogo:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.42);
+}
+
+.card-imagem {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #0d141c;
+}
+
+.card-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.card-jogo:hover .card-imagem img {
+    transform: scale(1.08);
+    filter: brightness(1.08);
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(7, 14, 24, 0.95), rgba(7, 14, 24, 0.10));
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    padding-bottom: 18px;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+.card-jogo:hover .card-overlay {
+    opacity: 1;
+}
+
+.botao-jogar {
+    border: none;
+    background: linear-gradient(90deg, #66c0f4, #1a9fff);
+    color: #09131c;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-jogar:hover {
+    transform: scale(1.05);
+}
+
+.selo-destaque {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(76, 175, 80, 0.18);
+    color: #9ef3ac;
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-info {
+    padding: 14px;
+}
+
+.linha-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.linha-titulo h3 {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.plataforma {
+    background: rgba(102, 192, 244, 0.12);
+    color: #9ed8ff;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.genero {
+    color: #66c0f4;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.descricao {
+    color: #b2c3d3;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 58px;
+}
+
+.rodape-card {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.preco {
+    color: #8cf2a2;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.vazio {
+    grid-column: 1 / -1;
+    background: #16202d;
+    border: 1px dashed rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+}
+
+.vazio h3 {
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1000px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .topbar h1 {
+        font-size: 32px;
+    }
+
+    .secao {
+        padding: 22px 18px 30px;
+    }
+
+    .grade-jogos {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 16px;
+    }
+
+    .linha-titulo h3 {
+        font-size: 18px;
+    }
+}
